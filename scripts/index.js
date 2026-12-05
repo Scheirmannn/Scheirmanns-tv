@@ -14,7 +14,7 @@ function tvServers() {
     ];
 }
 
-let currentServer = 1;
+let currentServer = 0;
 
 const serverButtons = document.querySelector(".server-buttons");
 
@@ -40,7 +40,7 @@ function updateSavedShows() {
         const show = progress[id];
 
         div.textContent =
-            `${show.name || id} - S${show.season}E${show.episode}`;
+            `${id} - E${show.episode}`;
 
         div.addEventListener("click", function () {
             currentId = id;
