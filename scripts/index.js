@@ -9,7 +9,7 @@ const seasonLabel = document.getElementById('Season-label');
 const savedShows = document.getElementById("savedShows");
 const searchToggle = document.getElementById("search-toggle");
 const searchInput = document.getElementById("search-input");
-
+//prayers
 function tvServers() {
     return [
         `https://peachify.pro/embed/tv/${currentId}/${currentSsIndex}/${currentEpIndex}`,
