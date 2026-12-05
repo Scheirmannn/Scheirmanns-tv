@@ -44,7 +44,6 @@ function updateSavedShows() {
 
         div.addEventListener("click", function () {
             currentId = id;
-            currentName = show.name
             loadProgress(id);
             updatePlayer();
         });
@@ -56,7 +55,6 @@ function updateSavedShows() {
 
             if (id === currentId) {
                 currentId = "";
-                currentName = "";
                 currentEpIndex = 1;
 
 
@@ -64,7 +62,6 @@ function updateSavedShows() {
                 episodeLabel.textContent = "Episode: 1";
 
                 localStorage.removeItem("currentId");
-                localStorage.removeItem("currentName");
             }
 
             localStorage.setItem("progress", JSON.stringify(progress));
@@ -80,13 +77,11 @@ function saveProgress() {
     let progress = JSON.parse(localStorage.getItem("progress")) || {};
 
     progress[currentId] = {
-        name: currentName,
         episode: currentEpIndex
     };
 
     localStorage.setItem("progress", JSON.stringify(progress));
     localStorage.setItem("currentId", currentId);
-    localStorage.setItem("currentName", currentName);
     updateSavedShows();
 }
 
