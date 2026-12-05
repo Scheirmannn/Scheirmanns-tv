@@ -131,6 +131,8 @@ searchToggle.addEventListener("click", () => {
 });
 
 searchInput.addEventListener("keydown", async function (event) {
+    if (event.key !== "Enter") return;
+
     const id = this.value.trim();
 
     if (id !== "") {
