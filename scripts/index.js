@@ -14,7 +14,7 @@ function tvServers() {
     ];
 }
 
-let currentServer = 2;
+let currentServer = 1;
 
 const serverButtons = document.querySelector(".server-buttons");
 
