@@ -1,23 +1,16 @@
 let currentId = localStorage.getItem("currentId") || "1100";
-let currentSsIndex = 1;
 let currentEpIndex = 1;
 let currentName = localStorage.getItem("currentName") || "How I Met Your Mother";
 
 const player = document.getElementById('player');
 const episodeLabel = document.getElementById('Episode-label');
-const seasonLabel = document.getElementById('Season-label');
 const savedShows = document.getElementById("savedShows");
 const searchToggle = document.getElementById("search-toggle");
 const searchInput = document.getElementById("search-input");
-//prayers
+
 function tvServers() {
     return [
-        `https://peachify.pro/embed/tv/${currentId}/${currentSsIndex}/${currentEpIndex}`,
-        `https://vidup.to/tv/${currentId}/${currentSsIndex}/${currentEpIndex}?nextButton=false&autoNext=false`,
-        `https://vidsrc.sh/embed/tv/${currentId}/${currentSsIndex}/${currentEpIndex}`,
-        `https://player.vidlove.cc/embed/tv/${currentId}/${currentSsIndex}/${currentEpIndex}`,
-        `https://vidfast.vc/tv/${currentId}/${currentSsIndex}/${currentEpIndex}?nextButton=false&autoNext=false`,
-        `https://vidnest.fun/tv/${currentId}/${currentSsIndex}/${currentEpIndex}`,
+        `https://player.yenime.net/anime/mal/${currentId}/${currentEpIndex}?dub=1`
     ];
 }
 
@@ -64,13 +57,11 @@ function updateSavedShows() {
             if (id === currentId) {
                 currentId = "";
                 currentName = "";
-                currentSsIndex = 1;
                 currentEpIndex = 1;
 
 
                 player.src = "";
                 episodeLabel.textContent = "Episode: 1";
-                seasonLabel.textContent = "Season: 1";
 
                 localStorage.removeItem("currentId");
                 localStorage.removeItem("currentName");
@@ -90,7 +81,6 @@ function saveProgress() {
 
     progress[currentId] = {
         name: currentName,
-        season: currentSsIndex,
         episode: currentEpIndex
     };
 
@@ -104,10 +94,8 @@ function loadProgress(id) {
     let progress = JSON.parse(localStorage.getItem("progress")) || {};
 
     if (progress[id]) {
-        currentSsIndex = progress[id].season;
         currentEpIndex = progress[id].episode;
     } else {
-        currentSsIndex = 1;
         currentEpIndex = 1;
     }
 }
@@ -115,7 +103,6 @@ function loadProgress(id) {
 function updatePlayer() {
     player.src = tvServers()[currentServer];
     episodeLabel.textContent = `Episode: ${currentEpIndex}`;
-    seasonLabel.textContent = `Season: ${currentSsIndex}`;
     saveProgress();
 }
 
@@ -135,20 +122,6 @@ document.getElementById('prevEp-btn').addEventListener('click', function () {
     }
 });
 
-document.getElementById('nextSs-btn').addEventListener('click', function () {
-    currentSsIndex++
-    currentEpIndex = 1;
-    updatePlayer();
-});
-
-document.getElementById('prevSs-btn').addEventListener('click', function () {
-    if (currentSsIndex > 1) {
-        currentSsIndex--;
-        currentEpIndex = 1;
-        updatePlayer();
-    }
-});
-
 document.querySelectorAll(".server-btn").forEach(button => {
     button.addEventListener("click", function () {
         currentServer = Number(this.dataset.server);
@@ -163,33 +136,12 @@ searchToggle.addEventListener("click", () => {
 });
 
 searchInput.addEventListener("keydown", async function (event) {
-    if (event.key !== "Enter") return;
+    const id = this.value.trim();
 
-    const query = this.value.trim();
-
-    if (!query) return;
-
-    try {
-        const response = await fetch(`/api/tmdbTvT?q=${encodeURIComponent(query)}`);
-
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-
-        const data = await response.json();
-
-        if (data.results.length > 0) {
-            const show = data.results[0];
-
-            currentName = show.name;
-            currentId = show.id.toString();
-            loadProgress(currentId);
-            updatePlayer();
-        } else {
-            console.log("No show found.");
-        }
-    } catch (error) {
-        console.error(error);
+    if (id !== "") {
+        currentId = id;
+        loadProgress(currentId);
+        updatePlayer();
     }
 
 });
